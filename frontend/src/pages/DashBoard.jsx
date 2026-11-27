@@ -1,57 +1,53 @@
-import React, { useState } from "react";
-
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
-import StudentCard from "../components/StudentCard";
-
+import React from "react";
+import TaskCard from "../components/TaskCard";
+import Counter from "../components/counter";
+import UserInput from "../components/UserInput";
 
 function DashBoard() {
-  const [count, setCount] = useState(0);
+  const vendorServices = [
+    { id: 1, title: "Catering", price: "₹40,000" },
+    { id: 2, title: "Photography", price: "₹25,000" },
+    { id: 3, title: "Decoration", price: "₹20,000" },
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <Navbar />
+    <div className="space-y-6">
+      {/* Title */}
+      <h1 className="text-2xl font-bold text-gray-800">
+        Event Vendor Dashboard
+      </h1>
 
-      <div className="flex">
-        <Sidebar />
+      {/* 4 Colored Stat Boxes */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-[#00c853] text-white p-3 rounded-md font-medium text-sm shadow-sm">
+          Total Services : 50
+        </div>
+        <div className="bg-[#2979ff] text-white p-3 rounded-md font-medium text-sm shadow-sm">
+          Vendors : 25
+        </div>
+        <div className="bg-[#ff6d00] text-white p-3 rounded-md font-medium text-sm shadow-sm">
+          Bookings : 120
+        </div>
+        <div className="bg-[#a855f7] text-white p-3 rounded-md font-medium text-sm shadow-sm">
+          Revenue : ₹75,000
+        </div>
+      </div>
 
-        <main className="flex-1 p-8">
-          <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
+      {/* 3 Service / Task Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {vendorServices.map((service) => (
+          <TaskCard
+            key={service.id}
+            title={service.title}
+            price={service.price}
+          />
+        ))}
+      </div>
 
-          <p className="text-gray-500 mb-6">Smart Student Management System</p>
-
-          {/* Student Cards */}
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <StudentCard title="GODWIN" value="100" />
-
-            <StudentCard title="SUHAIL" value="100" />
-
-            <StudentCard title="GOUTHAM" value="100" />
-          </div>
-
-          {/* Counter */}
-
-          <div className="bg-white p-5 rounded-xl shadow-md mt-8 text-center">
-            <h2 className="text-xl font-bold mb-3">Counter</h2>
-
-            <p className="text-3xl font-bold mb-4">{count}</p>
-
-            <button
-              onClick={() => setCount(count + 1)}
-              className="bg-green-600 text-white px-5 py-2 rounded mr-3"
-            >
-              Increase +
-            </button>
-
-            <button
-              onClick={() => setCount(count - 1)}
-              className="bg-red-600 text-white px-5 py-2 rounded"
-            >
-              Decrease -
-            </button>
-          </div>
-        </main>
+      {/* 2 Bottom Columns: Counter and Search */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <Counter />
+        <UserInput />
       </div>
     </div>
   );

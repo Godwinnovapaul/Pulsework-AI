@@ -1,16 +1,22 @@
 import React from "react";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
 import DashBoard from "./pages/DashBoard";
-import Counter from "./components/counter";
-import UserInput from "./components/UserInput";
 
 function App() {
   return (
-    <div>
-      <DashBoard />
+    <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+      {/* Top Navbar */}
+      <Navbar />
 
-      <Counter />
+      {/* Main Layout: Sidebar + Dashboard */}
+      <div className="flex flex-1">
+        <Sidebar />
 
-      <UserInput />
+        <main className="flex-1 p-6 max-w-7xl">
+          <DashBoard />
+        </main>
+      </div>
     </div>
   );
 }

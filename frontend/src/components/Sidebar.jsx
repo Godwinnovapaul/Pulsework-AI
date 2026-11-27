@@ -1,16 +1,25 @@
 import React from "react";
 
 function Sidebar() {
-  return (
-    <aside className="bg-gray-800 text-white w-56 min-h-screen p-5">
-      <h2 className="text-lg font-bold mb-6">Menu</h2>
+  const menuItems = ["Dashboard", "Vendors", "Services", "Bookings", "Customers"];
 
-      <ul className="space-y-5">
-        <li>Dashboard</li>
-        <li>student details</li>
-        <li>registration</li>
-        <li>view details</li>
-        <li>Profile</li>
+  return (
+    <aside className="w-52 min-h-[calc(100vh-52px)] bg-gray-100 p-4 border-r border-gray-200">
+      <h2 className="text-sm font-bold text-gray-800 mb-4">Menu</h2>
+      <ul className="space-y-3">
+        {menuItems.map((item) => (
+          <li key={item}>
+            <span
+              className={`text-sm block transition ${
+                item === "Dashboard"
+                  ? "font-bold text-gray-900"
+                  : "text-gray-600 hover:text-gray-900 cursor-pointer"
+              }`}
+            >
+              {item}
+            </span>
+          </li>
+        ))}
       </ul>
     </aside>
   );

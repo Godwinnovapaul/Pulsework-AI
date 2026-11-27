@@ -1,50 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 
 function Navbar() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleLogin = (e) => {
-    e.preventDefault();
-
-    if (username && password) {
-      alert("Welcome " + username);
-    } else {
-      alert("Please enter username and password");
-    }
-  };
-
   return (
-    <nav className="bg-blue-700 text-white p-4 flex justify-between items-center">
-      <h1 className="text-xl font-bold">Smart Student Management System</h1>
-
-      <div className="bg-white text-black p-3 rounded-lg shadow-md w-52">
-        <h2 className="text-lg font-bold text-center mb-2">Login</h2>
-
-        <form onSubmit={handleLogin} className="flex flex-col gap-2">
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="border p-1.5 rounded text-sm"
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="border p-1.5 rounded text-sm"
-          />
-
-          <button
-            type="submit"
-            className="bg-blue-700 text-white p-1.5 rounded text-sm"
-          >
-            Login
-          </button>
-        </form>
+    <nav className="bg-emerald-600 text-white px-6 py-3 flex items-center justify-between">
+      <h1 className="text-xl font-bold">Event Vendor</h1>
+      <div className="flex gap-6 text-sm font-medium">
+        <a href="#home" className="hover:text-emerald-100">
+          Home
+        </a>
+        <a href="#about" className="hover:text-emerald-100">
+          About
+        </a>
+        <a href="#login" className="hover:text-emerald-100">
+          Login
+        </a>
       </div>
     </nav>
   );
