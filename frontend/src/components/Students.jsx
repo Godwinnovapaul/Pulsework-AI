@@ -22,6 +22,7 @@ const Students = () => {
   const [students, setStudents] = useState([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [id, setId] = useState("");
 
   const getstudents = async () => {
     try {
@@ -43,9 +44,35 @@ const Students = () => {
     }
   };
 
+  const updatestudents = async () => {
+    try {
+      const response = await api.put(`/users/${id}`, { name, email });
+
+      setStudents(
+        students.map((student) => (student.id == id ? response.data : student)),
+      );
+
+      setId("");
+      setName("");
+      setEmail("");
+    } catch (error) {
+      console.error("Error Updating student", error);
+    }
+  };
+
   return (
     <div>
       <p>Students data</p>
+
+      <input
+        type="number"
+        placeholder="Enter student ID"
+        value={id}
+        onChange={(e) => setId(e.target.value)}
+      />
+
+      <br />
+      <br />
 
       <input
         type="text"
@@ -74,10 +101,15 @@ const Students = () => {
 
       <button onClick={getstudents}>Get Students</button>
 
+      <br />
+      <br />
+
+      <button onClick={updatestudents}>Update Students</button>
+
       <ul>
         {students.map((student) => (
           <li key={student.id}>
-            {student.name} - {student.email}
+            {student.id} - {student.name} - {student.email}
           </li>
         ))}
       </ul>
