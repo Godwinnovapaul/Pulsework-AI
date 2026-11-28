@@ -1,5 +1,4 @@
-import React from "react";
-import { CalendarCheck2, ShieldCheck, Heart } from "lucide-react";
+import { CalendarCheck2, ShieldCheck } from "lucide-react";
 
 function Footer() {
   return (

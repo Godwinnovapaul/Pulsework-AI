@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState  } from "react";
 
 const fields = [
   { name: 'name', type: 'text', placeholder: 'enter Name:' },

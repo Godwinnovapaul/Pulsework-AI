@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect  } from "react";
 
 const Counter = ({ count: propCount, setCount: propSetCount }) => {
   const [localCount, setLocalCount] = useState(1);
