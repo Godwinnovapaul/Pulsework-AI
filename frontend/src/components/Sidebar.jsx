@@ -1,28 +1,49 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-function Sidebar() {
-  const menuItems = ["Dashboard", "Vendors", "Services", "Bookings", "Customers"];
-
+const Sidebar = () => {
   return (
-    <aside className="w-52 min-h-[calc(100vh-52px)] bg-gray-100 p-4 border-r border-gray-200">
-      <h2 className="text-sm font-bold text-gray-800 mb-4">Menu</h2>
-      <ul className="space-y-3">
-        {menuItems.map((item) => (
-          <li key={item}>
-            <span
-              className={`text-sm block transition ${
-                item === "Dashboard"
-                  ? "font-bold text-gray-900"
-                  : "text-gray-600 hover:text-gray-900 cursor-pointer"
-              }`}
-            >
-              {item}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </aside>
+    <div className="w-48 bg-slate-50 border-r border-slate-200 p-5 flex flex-col min-h-screen flex-shrink-0">
+      <h2 className="font-bold text-base mb-3 text-slate-900">Menu</h2>
+
+      <Link
+        to="/"
+        className="text-sm font-semibold text-slate-800 hover:text-black mt-2 transition"
+      >
+        Dashboard
+      </Link>
+      <Link
+        to="/student"
+        className="mt-3 text-sm text-slate-600 hover:text-black transition"
+      >
+        Students
+      </Link>
+      <Link
+        to="/about"
+        className="mt-3 text-sm text-slate-600 hover:text-black transition"
+      >
+        About
+      </Link>
+      <Link
+        to="/setting"
+        className="mt-3 text-sm text-slate-600 hover:text-black transition"
+      >
+        Settings
+      </Link>
+      <Link
+        to="/login"
+        className="mt-3 text-sm text-slate-600 hover:text-black transition"
+      >
+        Login
+      </Link>
+      <Link
+        to="/Crash"
+        className="mt-3 text-sm text-slate-600 hover:text-black transition"
+      >
+        Crash Test
+      </Link>
+    </div>
   );
-}
+};
 
 export default Sidebar;

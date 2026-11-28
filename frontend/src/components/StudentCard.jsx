@@ -1,13 +1,13 @@
 import React from "react";
 
-// Kept for backward compatibility if referenced; main dashboard uses TaskCard
-function StudentCard({ title, value }) {
-  return (
-    <div className="bg-white p-4 rounded-md shadow-sm border border-gray-100">
-      <h3 className="text-base font-bold text-gray-800">{title}</h3>
-      <p className="text-sm font-semibold text-emerald-600 mt-2">{value}</p>
-    </div>
-  );
-}
+const StudentCard = ({ name, age, email, course, department = course, rollno }) => (
+  <div className="flex flex-col p-3 rounded-md bg-slate-50 border border-slate-200 text-xs text-gray-800 space-y-1 min-w-[140px]">
+    <span className="font-bold text-sm uppercase text-black">{name}</span>
+    {age && <span>Age: {age}</span>}
+    {rollno && <span>Roll No: {rollno}</span>}
+    {email && <span>Email: {email}</span>}
+    {department && <span>Dept: {department}</span>}
+  </div>
+);
 
 export default StudentCard;
