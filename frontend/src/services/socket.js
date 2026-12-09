@@ -1,9 +1,14 @@
 import { io } from "socket.io-client";
 
-const socket = io(import.meta.env.VITE_SOCKET_URL, {
-  withCredentials: true,
-  autoConnect: false,
-});
+const socket = io(
+  import.meta.env.VITE_SOCKET_URL ||
+    import.meta.env.VITE_API_URL ||
+    "https://pulsework-ai-uign.onrender.com",
+  {
+    withCredentials: true,
+    autoConnect: false,
+  }
+);
 
 socket.on("connect", () => {
   console.log("Socket Connected:", socket.id);

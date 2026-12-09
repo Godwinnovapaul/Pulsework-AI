@@ -9,7 +9,11 @@ import aiRouter from "./route/aiRouter.js";
 const app = express();
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: [
+      "http://localhost:5173",
+      "https://pulsework-ai-snowy.vercel.app",
+      process.env.CLIENT_URL,
+    ].filter(Boolean),
     credentials: true,
   }),
 );

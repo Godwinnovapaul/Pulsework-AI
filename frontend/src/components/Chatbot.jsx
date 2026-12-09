@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/ai/ask";
+const BASE_URL =
+  import.meta.env.VITE_API_URL || "https://pulsework-ai-uign.onrender.com";
+const API_URL = `${BASE_URL}/api/ai/ask`;
 
 function Chatbot() {
   const [question, setQuestion] = useState("");

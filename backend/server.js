@@ -17,7 +17,12 @@ const server = createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin:process.env.CLIENT_URL,
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "https://pulsework-ai-snowy.vercel.app",
+      process.env.CLIENT_URL,
+    ].filter(Boolean),
     credentials: true,
   },
 });
