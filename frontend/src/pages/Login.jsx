@@ -1,58 +1,66 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { loginStudent } from "../services/StudentApi";
+import socket from "../services/socket";
 
-function Login() {
+export function Login() {
+  const [email, SetEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await loginStudent({
+        email: email,
+        password: password,
+      });
+      if (response?.token) {
+        localStorage.setItem("token", response.token);
+      }
+      if (response?.role) {
+        localStorage.setItem("role", response.role);
+      }
+      socket.disconnect();
+      socket.connect();
+      alert(response.message);
+      navigate("/");
+      navigate("/");
+    } catch (error) {
+      alert(error.response?.data?.message || error.message);
+    }
+  };
+
   return (
-    <div className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-6 shadow-sm text-sm">
-      <div className="flex justify-between items-start mb-1">
-        <h2 className="text-base font-bold text-gray-900">Login to your account</h2>
-        <a href="#signup" className="text-xs font-medium text-gray-700 hover:underline">
-          Sign Up
-        </a>
-      </div>
-      <p className="text-xs text-gray-500 mb-6">
-        Enter your email below to login to your account
-      </p>
-
-      <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-gray-800">Email</label>
+    <div className="flex items-center justify-center min-h-[80vh] p-4">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+        <h2 className="text-2xl font-bold text-slate-900 mb-6 text-center">
+          Student Login
+        </h2>
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
           <input
             type="email"
-            placeholder="m@example.com"
-            className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-black placeholder-gray-400"
+            placeholder="Enter Email"
+            value={email}
+            onChange={(e) => SetEmail(e.target.value)}
+            required
+            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between items-center">
-            <label className="text-xs font-semibold text-gray-800">Password</label>
-            <a href="#forgot" className="text-xs text-gray-600 hover:underline">
-              Forgot your password?
-            </a>
-          </div>
           <input
             type="password"
-            className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-black"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-        </div>
-
-        <div className="flex flex-col gap-2 mt-2">
-          <button
-            type="submit"
-            className="w-full rounded-md bg-[#18181b] hover:bg-black text-white py-2 text-sm font-medium transition cursor-pointer"
-          >
+          <Button type="submit" className="w-full mt-2">
             Login
-          </button>
-          <button
-            type="button"
-            className="w-full rounded-md border border-gray-300 bg-white text-black py-2 text-sm font-medium hover:bg-gray-50 transition cursor-pointer"
-          >
-            Login with Google
-          </button>
-        </div>
-      </form>
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }
 
-export { Login };
 export default Login;
