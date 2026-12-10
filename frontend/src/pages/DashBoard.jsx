@@ -10,6 +10,9 @@ function DashBoard() {
     const onDisconnect = () => setSocketId("");
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
+    if (!socket.connected && localStorage.getItem("token")) {
+      socket.connect();
+    }
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);

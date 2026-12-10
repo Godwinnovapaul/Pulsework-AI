@@ -5,10 +5,11 @@ dotenv.config();
 const socketAuth = (socket, next) => {
   try {
     const cookieHeader = socket.handshake.headers.cookie;
-    const token = cookieHeader
-      .split("; ")
+    const cookieToken = cookieHeader
+      ?.split(";")
       .find((item) => item.trim().startsWith("token="))
       ?.split("=")[1];
+    const token = socket.handshake.auth?.token || cookieToken;
 
     if (!token) {
       return next(new Error("Authentication required"));

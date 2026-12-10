@@ -7,6 +7,9 @@ const socket = io(
   {
     withCredentials: true,
     autoConnect: false,
+    auth: (cb) => {
+      cb({ token: localStorage.getItem("token") });
+    },
   }
 );
 
