@@ -18,7 +18,7 @@ export const connectTestDB = async () => {
 
 // Clear test data before each test
 export const clearTestDB = async () => {
-  await mongoose.connection.dropDatabase();
+  await mongoose.connection.collection("students").deleteMany({});
 };
 
 // Disconnect after all tests
