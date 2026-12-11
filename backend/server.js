@@ -21,6 +21,7 @@ const io = new Server(server, {
       const allowed = [
         "http://localhost:5173",
         "http://localhost:5174",
+        "http://localhost:8080",
         "https://pulsework-ai-snowy.vercel.app",
         process.env.CLIENT_URL,
       ].filter(Boolean);
