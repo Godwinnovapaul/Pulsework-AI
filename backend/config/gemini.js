@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), "../.env"), quiet: true });
 
 const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
+    apiKey: process.env.GEMINI_API_KEY || "test-key",
 });
 
 export default ai;
